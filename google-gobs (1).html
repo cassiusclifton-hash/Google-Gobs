@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Google Gobs — Kicks New & Old</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --orange: #FF5C00;
+    --white: #F7F7F2;
+    --slate: #8899AA;
+    --tan: #C8A97E;
+    --dark: #07111A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    background: rgba(13,27,42,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--slate);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cart {
+    background: var(--orange);
+    color: var(--white);
+    border: none;
+    padding: 0.55rem 1.3rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nav-cart:hover { background: #e04e00; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -10%; left: 30%;
+    width: 140%; height: 130%;
+    background: var(--orange);
+    transform: skewX(-8deg);
+    z-index: 0;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 3rem 4rem 3.5rem;
+    position: relative; z-index: 1;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 1.2rem;
+  }
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(4rem, 8vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title .slash {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    padding: 0 0.18em;
+    transform: skewX(-6deg);
+    margin: 0 -0.04em;
+  }
+  .hero-sub {
+    color: var(--slate);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 36ch;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--orange);
+    color: var(--white);
+    border: none;
+    padding: 1rem 2.2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #e04e00; transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    padding: 1rem 2.2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-ghost:hover { border-color: var(--white); transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    padding: 4rem 2rem;
+  }
+  .hero-shoe-wrap {
+    position: relative;
+    width: 100%; max-width: 520px;
+  }
+  .hero-shoe-bg {
+    width: 100%; height: 420px;
+    background: linear-gradient(135deg, rgba(255,92,0,0.12) 0%, rgba(200,169,126,0.08) 100%);
+    border: 1px solid rgba(255,92,0,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-shoe-bg::after {
+    content: 'GOOGLE\AGOBS';
+    white-space: pre;
+    position: absolute;
+    bottom: -0.2em; right: -0.1em;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 7rem;
+    line-height: 0.85;
+    color: rgba(255,255,255,0.03);
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  .hero-badge {
+    position: absolute;
+    top: -1rem; right: -1rem;
+    width: 90px; height: 90px;
+    background: var(--orange);
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: center;
+    line-height: 1.2;
+    animation: spin-slow 12s linear infinite;
+  }
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+  /* TICKER */
+  .ticker {
+    background: var(--orange);
+    padding: 0.7rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-flex;
+    gap: 3rem;
+    animation: ticker 18s linear infinite;
+  }
+  .ticker-inner span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .ticker-inner .dot { color: rgba(255,255,255,0.5); }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTION HEADERS */
+  .section { padding: 5rem 3.5rem; }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 2.5rem;
+  }
+
+  /* PRODUCT GRID */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .product-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255,92,0,0.35);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+  .product-img {
+    width: 100%;
+    aspect-ratio: 1 / 0.8;
+    background: linear-gradient(135deg, #12243A 0%, #1a2f45 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,27,42,0.4), transparent);
+  }
+  .product-condition {
+    position: absolute;
+    top: 0.75rem; left: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    z-index: 1;
+  }
+  .condition-new { background: #00C97A; color: #002810; }
+  .condition-used { background: var(--tan); color: #3a2a10; }
+  .product-info { padding: 1.1rem 1.2rem 1.3rem; }
+  .product-brand {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 0.3rem;
+  }
+  .product-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.8rem;
+    line-height: 1.15;
+  }
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .product-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: var(--orange);
+  }
+  .product-price .original {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--slate);
+    text-decoration: line-through;
+    margin-right: 0.4rem;
+    font-family: 'Inter', sans-serif;
+  }
+  .add-btn {
+    background: var(--orange);
+    border: none;
+    color: var(--white);
+    width: 36px; height: 36px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s, transform 0.15s;
+    flex-shrink: 0;
+  }
+  .add-btn:hover { background: #e04e00; transform: scale(1.1); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: rgba(255,255,255,0.07);
+    margin: 0 3.5rem;
+  }
+
+  /* WHY US */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2rem;
+  }
+  .why-card {
+    border-left: 2px solid var(--orange);
+    padding-left: 1.5rem;
+  }
+  .why-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .why-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+  .why-desc { color: var(--slate); font-size: 0.88rem; line-height: 1.65; }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--orange);
+    padding: 4rem 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .newsletter-text h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .newsletter-text p { font-size: 0.9rem; opacity: 0.8; max-width: 34ch; }
+  .newsletter-form { display: flex; gap: 0; flex: 1; max-width: 440px; min-width: 260px; }
+  .newsletter-form input {
+    flex: 1;
+    background: rgba(0,0,0,0.2);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-right: none;
+    color: var(--white);
+    padding: 0.9rem 1.2rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    min-width: 0;
+  }
+  .newsletter-form input::placeholder { color: rgba(255,255,255,0.55); }
+  .newsletter-form button {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    padding: 0.9rem 1.5rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .newsletter-form button:hover { background: var(--dark); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 3rem 3.5rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .footer-brand .nav-logo { font-size: 1.8rem; }
+  .footer-brand p { color: var(--slate); font-size: 0.85rem; margin-top: 0.7rem; max-width: 28ch; line-height: 1.6; }
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    color: var(--white);
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-col a { color: var(--slate); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--orange); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-bottom p { color: var(--slate); font-size: 0.8rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 5rem; }
+    .hero-right { display: none; }
+    .hero-left { padding: 3rem 1.5rem; }
+    .section { padding: 3.5rem 1.5rem; }
+    .divider { margin: 0 1.5rem; }
+    .newsletter { padding: 2.5rem 1.5rem; }
+    footer { padding: 2.5rem 1.5rem 1.5rem; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-inner, .hero-badge { animation: none; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">GOOGLE <span>GOBS</span></a>
+  <ul class="nav-links">
+    <li><a href="#new">New Drops</a></li>
+    <li><a href="#used">Pre-Owned</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cart">🛒 Cart (0)</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">New &amp; Pre-Owned · Est. Today</p>
+    <h1 class="hero-title">
+      STEP<br>
+      INTO<br>
+      <span class="slash">GOBS</span>
+    </h1>
+    <p class="hero-sub">Fresh drops and vintage heat — every sole has a story. Find your next pair at Google Gobs, where new kicks meet classic grails.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('new').scrollIntoView({behavior:'smooth'})">Shop New Drops</button>
+      <button class="btn-ghost" onclick="document.getElementById('used').scrollIntoView({behavior:'smooth'})">Browse Pre-Owned</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-shoe-wrap">
+      <div class="hero-shoe-bg">
+        👟
+        <div class="hero-badge">NEW<br>DROP<br>NOW</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>New Drops Weekly</span><span class="dot">✦</span>
+    <span>Free Shipping Over $100</span><span class="dot">✦</span>
+    <span>Authenticated Pre-Owned</span><span class="dot">✦</span>
+    <span>30-Day Returns</span><span class="dot">✦</span>
+    <span>New Drops Weekly</span><span class="dot">✦</span>
+    <span>Free Shipping Over $100</span><span class="dot">✦</span>
+    <span>Authenticated Pre-Owned</span><span class="dot">✦</span>
+    <span>30-Day Returns</span><span class="dot">✦</span>
+    <span>New Drops Weekly</span><span class="dot">✦</span>
+    <span>Free Shipping Over $100</span><span class="dot">✦</span>
+    <span>Authenticated Pre-Owned</span><span class="dot">✦</span>
+    <span>30-Day Returns</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- NEW DROPS -->
+<section class="section" id="new">
+  <p class="section-label">Just Landed</p>
+  <h2 class="section-title">New</h2>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img" style="background:#0a1a2e; padding:0; overflow:hidden;">
+        <span class="product-condition condition-new">New</span>
+        <img src="https://image.goat.com/attachments/product_template_pictures/images/012/354/103/original/624041_403.png.png" alt="Nike Air Foamposite Pro Hyper Cobalt" style="width:100%;height:100%;object-fit:contain;padding:1rem;position:relative;z-index:1;"/>
+      </div>
+      <div class="product-info">
+        <p class="product-brand">Nike</p>
+        <p class="product-name">Air Foamposite Pro<br>'Hyper Cobalt'</p>
+        <p style="font-size:0.78rem;color:var(--slate);margin-bottom:0.6rem;">Size 11.5 US M &nbsp;·&nbsp; Good Box</p>
+        <div class="product-footer">
+          <div class="product-price">$425</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(135deg,#1a1220 0%,#2a1a30 100%)">
+        <span class="product-condition condition-new">New</span>
+        🥿
+      </div>
+      <div class="product-info">
+        <p class="product-brand">Adidas</p>
+        <p class="product-name">Ultraboost 24<br>Core Black</p>
+        <div class="product-footer">
+          <div class="product-price">$189</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(135deg,#121a0d 0%,#1a2a12 100%)">
+        <span class="product-condition condition-new">New</span>
+        👟
+      </div>
+      <div class="product-info">
+        <p class="product-brand">Jordan</p>
+        <p class="product-name">Air Jordan 3 Retro<br>'Racer Blue'</p>
+        <p style="font-size:0.78rem;color:var(--slate);margin-bottom:0.6rem;">Size 11.5 US M &nbsp;·&nbsp; Good Box</p>
+        <div class="product-footer">
+          <div class="product-price">$250</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(135deg,#1a0d0d 0%,#2a1210 100%)">
+        <span class="product-condition condition-new">New</span>
+        👟
+      </div>
+      <div class="product-info">
+        <p class="product-brand">Jordan</p>
+        <p class="product-name">Air Jordan 11 Retro Low<br>'Bred' 2025</p>
+        <p style="font-size:0.78rem;color:var(--slate);margin-bottom:0.6rem;">Size 11.5 US M &nbsp;·&nbsp; Good Box</p>
+        <div class="product-footer">
+          <div class="product-price">$210</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRE-OWNED -->
+<section class="section" id="used">
+  <p class="section-label">Verified Pre-Owned</p>
+  <h2 class="section-title">Used</h2>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(135deg,#1a1510 0%,#2a2015 100%)">
+        <span class="product-condition condition-used">Pre-Owned</span>
+        👟
+      </div>
+      <div class="product-info">
+        <p class="product-brand">Nike</p>
+        <p class="product-name">Air Force 1 '07<br>OG White</p>
+        <div class="product-footer">
+          <div class="product-price"><span class="original">$110</span>$74</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(135deg,#101520 0%,#152025 100%)">
+        <span class="product-condition condition-used">Pre-Owned</span>
+        🩴
+      </div>
+      <div class="product-info">
+        <p class="product-brand">Adidas</p>
+        <p class="product-name">Samba OG<br>Black/White Gum</p>
+        <div class="product-footer">
+          <div class="product-price"><span class="original">$100</span>$85</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(135deg,#0d1a1a 0%,#122525 100%)">
+        <span class="product-condition condition-used">Pre-Owned</span>
+        👞
+      </div>
+      <div class="product-info">
+        <p class="product-brand">Converse</p>
+        <p class="product-name">Chuck Taylor 70s<br>Hi Black Mono</p>
+        <div class="product-footer">
+          <div class="product-price"><span class="original">$90</span>$55</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background:linear-gradient(135deg,#1a120d 0%,#251a10 100%)">
+        <span class="product-condition condition-used">Pre-Owned</span>
+        🥾
+      </div>
+      <div class="product-info">
+        <p class="product-brand">Vans</p>
+        <p class="product-name">Old Skool Pro<br>Classic White</p>
+        <div class="product-footer">
+          <div class="product-price"><span class="original">$80</span>$49</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY US -->
+<section class="section" id="about">
+  <p class="section-label">Why Google Gobs</p>
+  <h2 class="section-title">The Real Deal</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🔍</div>
+      <p class="why-title">Authenticated</p>
+      <p class="why-desc">Every pre-owned pair is inspected and verified before it ever hits our shelves. No fakes, ever.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📦</div>
+      <p class="why-title">Fast Shipping</p>
+      <p class="why-desc">Orders ship within 24 hours, with free shipping on all orders over $100. Track every step.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔄</div>
+      <p class="why-title">30-Day Returns</p>
+      <p class="why-desc">Didn't fit right? Send them back. No hassle, no questions, just a smooth return process.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💬</div>
+      <p class="why-title">Real Support</p>
+      <p class="why-desc">Talk to an actual person. Our team is available 7 days a week to help you find your fit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter" id="contact">
+  <div class="newsletter-text">
+    <h2>Drop Alerts.<br>No Spam.</h2>
+    <p>Be the first to know about new arrivals, rare finds, and exclusive deals.</p>
+  </div>
+  <div class="newsletter-form">
+    <input type="email" placeholder="your@email.com"/>
+    <button>Subscribe</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">GOOGLE <span style="color:var(--orange)">GOBS</span></a>
+      <p>New and pre-owned kicks for every style, every budget. Orland Park, IL.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#new">New Drops</a></li>
+        <li><a href="#used">Pre-Owned</a></li>
+        <li><a href="#">Men's</a></li>
+        <li><a href="#">Women's</a></li>
+        <li><a href="#">Kids</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Authentication</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Email Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Google Gobs. All rights reserved.</p>
+    <p style="color:var(--slate)">Privacy · Terms · Sitemap</p>
+  </div>
+</footer>
+
+<script>
+  // Simple cart counter
+  let cartCount = 0;
+  const cartBtn = document.querySelector('.nav-cart');
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      cartCount++;
+      cartBtn.textContent = `🛒 Cart (${cartCount})`;
+      btn.textContent = '✓';
+      btn.style.background = '#00C97A';
+      setTimeout(() => { btn.textContent = '+'; btn.style.background = ''; }, 1200);
+    });
+  });
+  // Subscribe button feedback
+  document.querySelector('.newsletter-form button').addEventListener('click', () => {
+    const input = document.querySelector('.newsletter-form input');
+    if (input.value) {
+      input.value = '';
+      input.placeholder = '✓ You\'re in!';
+    }
+  });
+</script>
+</body>
+</html>
